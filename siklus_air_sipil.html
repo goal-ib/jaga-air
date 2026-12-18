@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hujan Dikit Banjir, Panas Dikit Kering — Siklus Air Rumah</title>
+  <meta name="description" content="Analisis lingkungan dan panduan interaktif tentang efisiensi air rumah tangga, pemanenan air hujan, daur ulang air bekas mandi & cucian, dan pengolahan limbah domestik sebelum dibuang." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F2EB;
+      --surface: #FFFFFF;
+      --ink: #14181F;
+      --muted: #4E5968;
+      --cyan: #00A8E8;
+      --cyan-soft: #E0F5FD;
+      --ochre: #E07A2B;
+      --ochre-soft: #FDECE0;
+      --teal: #0F766E;
+      --teal-soft: #DCFCE7;
+      --green-flag: #16A34A;
+      --green-flag-bright: #22C55E;
+      --danger: #DC2626;
+      --danger-soft: #FEE2E2;
+      --navy: #1E293B;
+      --radius: 16px;
+      --shadow: 4px 4px 0px #14181F;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    a { color: inherit; }
+
+    /* Sticky Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(246, 242, 235, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      gap: 14px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--cyan);
+      border: 2px solid var(--ink);
+      display: inline-block;
+    }
+
+    nav {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    nav::-webkit-scrollbar { display: none; }
+
+    nav a {
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      white-space: nowrap;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background 0.15s ease;
+    }
+
+    nav a:hover { background: rgba(0, 168, 232, 0.16); }
+
+    /* Hero */
+    .hero { padding: 40px 0 32px; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      box-shadow: 2px 2px 0px var(--ink);
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green-flag);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5.4vw, 3.35rem);
+      font-weight: 800;
+      line-height: 1.09;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+
+    .hl-cyan { color: var(--cyan); }
+    .hl-ochre { color: var(--ochre); }
+    .hl-green { color: var(--green-flag-bright); font-weight: 800; }
+
+    .hero-sub {
+      font-size: clamp(0.98rem, 2.2vw, 1.12rem);
+      color: var(--muted);
+      max-width: 680px;
+      margin-bottom: 24px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: 2px solid var(--ink);
+      font-weight: 700;
+      font-size: 0.92rem;
+      font-family: inherit;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 3px 3px 0px var(--ink);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--ink);
+    }
+
+    .btn-primary { background: var(--ink); color: #FFFFFF; }
+    .btn-secondary { background: var(--cyan); color: var(--ink); }
+    .btn-outline { background: var(--surface); color: var(--ink); }
+    .btn-pdf { background: var(--teal-soft); color: var(--ink); }
+
+    .hero-visual {
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero-visual svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+    }
+
+    /* Sections */
+    section { padding: 36px 0; }
+
+    .section-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ochre);
+      margin-bottom: 6px;
+    }
+
+    .section-label.cyan { color: #0284C7; }
+    .section-label.teal { color: var(--teal); }
+
+    h2 {
+      font-size: clamp(1.45rem, 3.6vw, 2.05rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .section-lead {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 22px;
+      max-width: 720px;
+    }
+
+    /* Cards & Grids */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+    @media (max-width: 740px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 2px solid var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+    }
+
+    .bg-cyan-soft { background: var(--cyan-soft); }
+    .bg-ochre-soft { background: var(--ochre-soft); }
+    .bg-teal-soft { background: var(--teal-soft); }
+
+    .card h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 8px; line-height: 1.3; }
+    .card p { font-size: 0.92rem; color: var(--muted); }
+
+    /* Analisis Bar Chart */
+    .analysis-box {
+      background: var(--navy);
+      color: #F8FAFC;
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .formula-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .formula-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: clamp(1.05rem, 2.8vw, 1.35rem);
+      font-weight: 800;
+      color: #38BDF8;
+      background: rgba(15, 23, 42, 0.85);
+      border: 2px solid rgba(56, 189, 248, 0.5);
+      border-radius: 12px;
+      padding: 10px 16px;
+    }
+
+    .formula-desc { font-size: 0.92rem; color: #CBD5E1; max-width: 480px; }
+
+    .bar-list { display: flex; flex-direction: column; gap: 14px; }
+
+    .bar-item {
+      display: grid;
+      grid-template-columns: 205px 1fr 78px;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 640px) {
+      .bar-item { grid-template-columns: 1fr; gap: 6px; }
+    }
+
+    .bar-track {
+      height: 16px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .bar-fill { height: 100%; border-radius: 999px; }
+    .bar-pct { font-weight: 800; font-size: 0.88rem; text-align: right; }
+
+    @media (max-width: 640px) {
+      .bar-pct { text-align: left; }
+    }
+
+    /* Legal Reference Cards */
+    .legal-grid {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 740px) {
+      .legal-grid { grid-template-columns: 1fr; }
+    }
+
+    .legal-card {
+      background: var(--surface);
+      border: 2px dashed var(--ink);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 0.86rem;
+    }
+
+    .legal-card strong { display: block; margin-bottom: 4px; font-size: 0.9rem; }
+    .legal-card p { color: var(--muted); font-size: 0.84rem; }
+
+    .ref-link {
+      font-weight: 800;
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--cyan);
+      text-decoration-thickness: 2px;
+    }
+
+    .ref-link:hover { color: var(--ochre); text-decoration-color: var(--ochre); }
+
+    /* Interactive 4-Tab Flow */
+    .flow-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 720px) {
+      .flow-tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .flow-tab {
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--ink);
+      box-shadow: 2px 2px 0px var(--ink);
+      transition: all 0.12s ease;
+    }
+
+    .flow-tab .num {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1.5px solid var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .flow-tab .label { display: block; font-weight: 800; font-size: 0.88rem; line-height: 1.25; }
+
+    .flow-tab.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      transform: translateY(-2px);
+      box-shadow: 4px 4px 0px var(--cyan);
+    }
+
+    .flow-tab.active .num { background: var(--cyan); color: var(--ink); border-color: var(--cyan); }
+
+    .flow-panel {
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .flow-panel h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 6px; }
+    .flow-panel ul { margin-top: 12px; padding-left: 20px; color: var(--muted); font-size: 0.94rem; }
+    .flow-panel li { margin-bottom: 6px; }
+
+    .diagram-box {
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+    }
+
+    .diagram-box svg { width: 100%; min-width: 620px; height: auto; display: block; }
+
+    /* Calculator */
+    .calc-card {
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .slider-header label { font-weight: 700; font-size: 0.92rem; }
+
+    .badge {
+      background: var(--cyan-soft);
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 2px 10px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+
+    .badge.cream { background: var(--bg); }
+
+    input[type="range"] { width: 100%; accent-color: var(--ink); height: 8px; cursor: pointer; }
+
+    .toggles { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 22px; }
+
+    .toggle-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-item input { width: 16px; height: 16px; accent-color: var(--teal); cursor: pointer; }
+
+    .results-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+
+    @media (max-width: 820px) {
+      .results-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 480px) {
+      .results-grid { grid-template-columns: 1fr; }
+    }
+
+    .res-box {
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 14px;
+      background: var(--bg);
+    }
+
+    .res-box.cyan { background: var(--cyan-soft); }
+    .res-box.teal { background: var(--teal-soft); }
+    .res-box.ochre { background: var(--ochre-soft); }
+
+    .res-label { font-size: 0.75rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .res-value { font-size: 1.22rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; }
+    .res-sub { font-size: 0.76rem; color: var(--muted); margin-top: 4px; }
+
+    /* Loss Aversion Warning Box */
+    .warning-card {
+      margin-top: 18px;
+      background: var(--danger-soft);
+      border: 2px solid var(--danger);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 4px 4px 0px #991B1B;
+    }
+
+    .warning-card h3 { font-size: 1.05rem; font-weight: 800; color: #991B1B; margin-bottom: 12px; }
+
+    .warning-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+
+    @media (max-width: 640px) {
+      .warning-grid { grid-template-columns: 1fr; }
+    }
+
+    .w-item {
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid #FCA5A5;
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .w-item.big { border-color: var(--danger); background: #FFFFFF; }
+    .w-label { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #991B1B; }
+    .w-val { font-size: 1.2rem; font-weight: 800; color: #7F1D1D; margin-top: 2px; }
+    .w-item.big .w-val { color: var(--danger); }
+    .w-sub { font-size: 0.76rem; color: #991B1B; }
+    .warning-note { margin-top: 10px; font-size: 0.85rem; font-weight: 700; color: #7F1D1D; }
+    .disclaimer { margin-top: 14px; font-size: 0.78rem; color: var(--muted); }
+
+    /* Emotional Transition Card */
+    .quote-card {
+      background: var(--navy);
+      color: #FFFFFF;
+      border: 2px solid var(--ink);
+      border-radius: 20px;
+      padding: 36px 26px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .quote-card .lead {
+      font-size: clamp(1.2rem, 3vw, 1.7rem);
+      font-weight: 800;
+      line-height: 1.3;
+      max-width: 720px;
+      margin: 0 auto 14px;
+    }
+
+    .quote-card .lead span { color: #38BDF8; }
+    .quote-card p { font-size: 0.96rem; color: #CBD5E1; max-width: 660px; margin: 0 auto; }
+
+    /* Role Tabs */
+    .role-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+
+    @media (max-width: 680px) {
+      .role-tabs { grid-template-columns: 1fr; }
+    }
+
+    .role-tab {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 2px solid var(--ink);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      box-shadow: 2px 2px 0px var(--ink);
+      transition: all 0.12s ease;
+    }
+
+    .role-tab .r-title { display: block; font-weight: 800; font-size: 0.92rem; }
+    .role-tab .r-sub { display: block; font-size: 0.76rem; color: var(--muted); }
+
+    .role-tab.active { background: var(--ink); color: #FFFFFF; box-shadow: 4px 4px 0px var(--ochre); }
+    .role-tab.active .r-sub { color: #CBD5E1; }
+
+    .role-panel {
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .role-panel.hidden { display: none; }
+
+    .progress-wrap {
+      width: 100%;
+      height: 12px;
+      background: #E2E8F0;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 8px;
+    }
+
+    .progress-bar { height: 100%; width: 0%; background: var(--green-flag); transition: width 0.25s ease, background 0.25s ease; }
+
+    .checklist { display: flex; flex-direction: column; gap: 10px; margin: 16px 0 18px; }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--bg);
+      border: 1.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 11px 12px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .check-item input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--green-flag); cursor: pointer; }
+
+    .role-list { margin: 12px 0 18px; padding-left: 20px; font-size: 0.94rem; color: var(--muted); }
+    .role-list li { margin-bottom: 8px; }
+
+    /* Footer */
+    footer {
+      margin-top: 44px;
+      background: var(--ink);
+      color: #F1F5F9;
+      border-top: 4px solid var(--cyan);
+      padding: 38px 0 42px;
+    }
+
+    .footer-quote {
+      font-size: clamp(1.08rem, 2.5vw, 1.35rem);
+      font-weight: 800;
+      line-height: 1.35;
+      max-width: 720px;
+      margin-bottom: 24px;
+    }
+
+    .attr-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 640px) {
+      .attr-grid { grid-template-columns: 1fr; }
+    }
+
+    .attr-title {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #94A3B8;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .attr-name { font-weight: 800; font-size: 0.98rem; color: #FFFFFF; }
+    .attr-meta { color: #CBD5E1; font-size: 0.85rem; margin-top: 3px; }
+
+    .usb-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      line-height: 1.2;
+    }
+
+    .usb-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #FFFFFF;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: rgba(255, 255, 255, 0.45);
+      padding: 0;
+    }
+
+    .usb-link:hover { color: var(--green-flag-bright); text-decoration-color: var(--green-flag-bright); }
+
+    .usb-year {
+      display: inline-flex;
+      align-items: center;
+      color: #CBD5E1;
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.2;
+      margin-top: 0;
+    }
+
+    .usb-emblem {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #0F2B5B;
+      border: 2px solid #F5B700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .usb-logo-img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: contain;
+      background: #FFFFFF;
+      border: 2px solid #F5B700;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+
+    .footer-ref-link {
+      color: #FFFFFF;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(255, 255, 255, 0.4);
+      font-weight: 600;
+    }
+
+    .footer-ref-link:hover { color: var(--green-flag-bright); text-decoration-color: var(--green-flag-bright); }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translate(-50%, 90px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 100;
+      background: var(--ink);
+      color: #FFFFFF;
+      border: 2px solid var(--green-flag-bright);
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    #toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+    /* Dedicated A4 Print Sheet (Hidden on screen) */
+    #printSheet { display: none; }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 16mm;
+      }
+
+      body {
+        background: #FFFFFF !important;
+        color: #14181F !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      body.printing-role-sheet header,
+      body.printing-role-sheet main,
+      body.printing-role-sheet footer,
+      body.printing-role-sheet #toast {
+        display: none !important;
+      }
+
+      body.printing-role-sheet #printSheet {
+        display: block !important;
+        width: 100%;
+        color: #14181F;
+      }
+
+      .ps-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 16px;
+        border-bottom: 3px solid #14181F;
+        padding-bottom: 12px;
+        margin-bottom: 18px;
+      }
+
+      .ps-badge {
+        display: inline-block;
+        font-size: 10px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #0F766E;
+        background: #DCFCE7;
+        border: 1.5px solid #14181F;
+        border-radius: 6px;
+        padding: 3px 8px;
+        margin-bottom: 6px;
+      }
+
+      .ps-title {
+        font-size: 20px;
+        font-weight: 800;
+        line-height: 1.2;
+        margin-bottom: 4px;
+      }
+
+      .ps-sub {
+        font-size: 11px;
+        color: #4E5968;
+      }
+
+      .ps-date {
+        font-size: 10px;
+        color: #4E5968;
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .ps-score-box {
+        border: 1.5px solid #14181F;
+        border-radius: 8px;
+        padding: 10px 12px;
+        background: #F8FAFC;
+        margin-bottom: 14px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .ps-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        border: 1px solid #CBD5E1;
+        border-radius: 8px;
+        padding: 10px 12px;
+        margin-bottom: 8px;
+        font-size: 12px;
+        line-height: 1.45;
+      }
+
+      .ps-check {
+        width: 16px;
+        height: 16px;
+        border: 1.5px solid #14181F;
+        border-radius: 4px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 800;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+
+      .ps-check.done {
+        background: #DCFCE7;
+        color: #16A34A;
+        border-color: #16A34A;
+      }
+
+      .ps-refs {
+        margin-top: 16px;
+        padding: 10px 12px;
+        border: 1px dashed #64748B;
+        border-radius: 8px;
+        font-size: 10.5px;
+        color: #334155;
+      }
+
+      .ps-footer {
+        margin-top: 22px;
+        padding-top: 12px;
+        border-top: 1.5px solid #14181F;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 10.5px;
+        color: #334155;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. STICKY HEADER -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot"></span>
+        Siklus Air Rumah
+      </a>
+      <nav aria-label="Navigasi utama">
+        <a href="#masalah">Masalah</a>
+        <a href="#analisis">Analisis</a>
+        <a href="#solusi">Solusi</a>
+        <a href="#kalkulator">Hitung</a>
+        <a href="#aksi">Ambil Peran</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 2. HERO SECTION -->
+    <section class="hero">
+      <div class="container">
+        <div class="pill">
+          <span class="pill-dot"></span>
+          Gelar Karya Akhir Semester &bull; Teknik Sipil 2026
+        </div>
+
+        <h1>
+          Hujan Dikit <span class="hl-cyan">Banjir</span>,<br />
+          Panas Dikit <span class="hl-ochre">Kering</span>.<br />
+          Make it make sense.
+        </h1>
+
+        <p class="hero-sub">
+          Kalau kamu nyampe sini gara-gara scan QR di poster: <em>welcome!</em> Di sini kita bedah kenapa air bisa meluap pas hujan tapi air bersih tetap seret—plus cara rumah kita <strong>muter ulang air</strong> biar tagihan nggak boncos dan got tetangga nggak bau.
+        </p>
+
+        <div class="btn-row">
+          <a href="#solusi" class="btn btn-primary">Lihat Alur Solusinya &darr;</a>
+          <a href="#kalkulator" class="btn btn-secondary">Coba Kalkulator</a>
+        </div>
+
+        <!-- Inline SVG Cross-Section -->
+        <div class="hero-visual" aria-label="Ilustrasi jalanan banjir di atas dan tanah retak dengan sumur kosong di bawah">
+          <svg viewBox="0 0 840 230" xmlns="http://www.w3.org/2000/svg" role="img">
+            <rect x="0" y="0" width="840" height="114" fill="#243447"/>
+            <g stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" opacity="0.5">
+              <line x1="80" y1="10" x2="65" y2="52"/>
+              <line x1="185" y1="6" x2="170" y2="48"/>
+              <line x1="305" y1="16" x2="290" y2="58"/>
+              <line x1="445" y1="8" x2="430" y2="50"/>
+              <line x1="585" y1="12" x2="570" y2="54"/>
+              <line x1="715" y1="10" x2="700" y2="52"/>
+            </g>
+            <rect x="0" y="84" width="840" height="30" fill="#00A8E8" opacity="0.9"/>
+            <path d="M0 84 Q 70 76 140 84 T 280 84 T 420 84 T 560 84 T 700 84 T 840 84 L 840 114 L 0 114 Z" fill="#38BDF8" opacity="0.5"/>
+            <rect x="22" y="18" width="290" height="34" rx="8" fill="#14181F" opacity="0.9"/>
+            <text x="36" y="40" fill="#7DD3FC" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800">ATAS: Air hujan langsung jadi banjir</text>
+            <rect x="0" y="112" width="840" height="10" fill="#14181F"/>
+            <rect x="0" y="122" width="840" height="108" fill="#D99B66"/>
+            <path d="M90 122 L120 158 L104 196 M255 122 L235 168 L266 208 M565 122 L595 162 L578 206 M725 122 L698 164 L722 212" stroke="#7C3F19" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <rect x="378" y="106" width="84" height="124" fill="#CBD5E1" stroke="#14181F" stroke-width="3"/>
+            <rect x="388" y="116" width="64" height="104" fill="#57534E"/>
+            <line x1="420" y1="106" x2="420" y2="184" stroke="#14181F" stroke-width="2"/>
+            <polygon points="410,184 430,184 426,204 414,204" fill="#E2E8F0" stroke="#14181F" stroke-width="2"/>
+            <rect x="22" y="156" width="268" height="34" rx="8" fill="#14181F" opacity="0.9"/>
+            <text x="36" y="178" fill="#FDBA74" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800">BAWAH: Tanah kering, sumur kosong</text>
+            <rect x="515" y="156" width="302" height="34" rx="8" fill="#FFFFFF" stroke="#14181F" stroke-width="2"/>
+            <text x="530" y="178" fill="#14181F" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="800">Solusi: Tampung &rarr; Saring &rarr; Putar Ulang</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SECTION 01 • MASALAH -->
+    <section id="masalah">
+      <div class="container">
+        <div class="section-label">01 &bull; Masalah</div>
+        <h2>3 Dosa Air Rumah Tangga yang Selama Ini Dinormalisasi</h2>
+        <p class="section-lead">
+          Banjir dan air seret nggak selalu salah cuaca. Akar masalahnya justru sering dimulai dari kebiasaan pipa dan pembuangan di rumah kita sendiri.
+        </p>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-icon bg-cyan-soft">🚰</div>
+            <h3>Air bersih dipakai buat nyiram kloset</h3>
+            <p>
+              Kita bayar air kualitas minum cuma buat nyiram kloset dan tanaman—padahal dua kebutuhan itu sama sekali nggak butuh air minum.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon bg-ochre-soft">🛢️</div>
+            <h3>Semua air limbah dicampur jadi satu ke got</h3>
+            <p>
+              Air sabun, minyak dapur, dan air bekas mandi &amp; cucian langsung dibuang ke selokan tanpa disaring. Lama-lama got mampet dan bau.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon bg-teal-soft">🌧️</div>
+            <h3>Air hujan &amp; limbah rebutan saluran</h3>
+            <p>
+              Pas hujan deras, air atap yang nggak ditampung bareng-bareng air limbah memenuhi got. Jalanan banjir, tapi sumur tetap kosong melompong.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SECTION 02 • ANALISIS LINGKUNGAN & SISTEM AIR RUMAH TANGGA -->
+    <section id="analisis">
+      <div class="container">
+        <div class="section-label cyan">02 &bull; Analisis Lingkungan &amp; Sistem Air Rumah Tangga</div>
+        <h2>Kenapa Bisa Atas Banjir, Bawah Kering?</h2>
+        <p class="section-lead">
+          Permukaan kota yang makin banyak tertutup beton dan aspal bikin air hujan susah masuk ke tanah. Akibatnya, limpasan air hujan di permukaan melonjak drastis sementara cadangan air tanah terus menyusut.
+        </p>
+
+        <div class="analysis-box">
+          <div class="formula-row">
+            <div class="formula-pill">Q = 0,278 &times; C &times; I &times; A</div>
+            <p class="formula-desc">
+              Prinsip dasarnya sederhana: <strong>makin banyak permukaan rumah tertutup beton/aspal, makin besar aliran air hujan yang lari ke jalanan jadi banjir.</strong>
+            </p>
+          </div>
+
+          <div class="bar-list">
+            <div class="bar-item">
+              <span><strong>Aspal / Beton / Atap</strong></span>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 88%; background: #38BDF8;"></div>
+              </div>
+              <span class="bar-pct" style="color: #7DD3FC;">~85–90%</span>
+            </div>
+            <div class="bar-item">
+              <span><strong>Tanah Hijau / Resapan</strong></span>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 18%; background: #22C55E;"></div>
+              </div>
+              <span class="bar-pct" style="color: #4ADE80;">~15–20%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="legal-grid">
+          <div class="legal-card">
+            <strong><a href="https://peraturan.bpk.go.id/Search?keywords=Peraturan+Menteri+Lingkungan+Hidup+Nomor+11+Tahun+2025" target="_blank" rel="noopener" class="ref-link">Permen LH/BPLH No. 11/2025</a></strong>
+            <p>Berlaku <strong>9 Sept 2025</strong> dengan masa penyesuaian s.d. <strong>9 Sept 2027</strong> untuk standar mutu pembuangan &amp; pemanfaatan ulang air limbah domestik.</p>
+          </div>
+          <div class="legal-card">
+            <strong><a href="https://akses-sni.bsn.go.id/" target="_blank" rel="noopener" class="ref-link">SNI 2398:2017</a></strong>
+            <p>Standar <strong>tangki septik kedap air</strong> (nggak bocor ke tanah) dengan waktu tinggal minimal 3 hari agar air olahan aman sebelum dialirkan.</p>
+          </div>
+          <div class="legal-card">
+            <strong><a href="https://akses-sni.bsn.go.id/" target="_blank" rel="noopener" class="ref-link">SNI 8153:2015</a></strong>
+            <p>Standar sistem plambing bangunan untuk <strong>pemisahan jaringan pipa</strong> air bersih, air hujan, air bekas mandi/cuci, dan air kotoran WC.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SECTION 03 • SOLUSI & FLOW -->
+    <section id="solusi">
+      <div class="container">
+        <div class="section-label teal">03 &bull; Solusi &amp; Flow</div>
+        <h2>Dipakai &rarr; Disaring &rarr; Diputer Lagi</h2>
+        <p class="section-lead">
+          Klik tiap tahap di bawah untuk melihat bagaimana <strong>pipa pemisah air bersih &amp; limbah</strong> bekerja sama dengan penampungan air hujan dari atap rumah.
+        </p>
+
+        <div class="flow-tabs" role="tablist" aria-label="Tahapan solusi air rumah">
+          <button type="button" class="flow-tab active" data-step="0" role="tab" aria-selected="true">
+            <span class="num">Tahap 1</span>
+            <span class="label">Rem Pemakaian di Awal</span>
+          </button>
+          <button type="button" class="flow-tab" data-step="1" role="tab" aria-selected="false">
+            <span class="num">Tahap 2</span>
+            <span class="label">Tampung Air Hujan</span>
+          </button>
+          <button type="button" class="flow-tab" data-step="2" role="tab" aria-selected="false">
+            <span class="num">Tahap 3</span>
+            <span class="label">Putar Ulang Air Bekas Mandi/Cuci</span>
+          </button>
+          <button type="button" class="flow-tab" data-step="3" role="tab" aria-selected="false">
+            <span class="num">Tahap 4</span>
+            <span class="label">Olah Sisa Dapur &amp; WC</span>
+          </button>
+        </div>
+
+        <div class="flow-panel" id="flowPanel"></div>
+
+        <!-- Inline SVG Closed-Loop Flow Diagram -->
+        <div class="diagram-box" aria-label="Diagram alir siklus air rumah tertutup">
+          <svg viewBox="0 0 840 245" xmlns="http://www.w3.org/2000/svg" role="img">
+            <rect x="20" y="24" width="165" height="62" rx="12" fill="#E0F5FD" stroke="#14181F" stroke-width="2.5"/>
+            <text x="102" y="50" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" fill="#14181F">Air Hujan Atap</text>
+            <text x="102" y="69" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#334155">Talang + Saringan Daun</text>
+
+            <rect x="235" y="24" width="175" height="62" rx="12" fill="#FFFFFF" stroke="#14181F" stroke-width="2.5"/>
+            <text x="322" y="50" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" fill="#14181F">Toren Air Hujan</text>
+            <text x="322" y="69" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#334155">+ Pembuang Hujan Pertama</text>
+
+            <rect x="460" y="24" width="175" height="62" rx="12" fill="#DCFCE7" stroke="#14181F" stroke-width="2.5"/>
+            <text x="547" y="50" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" fill="#14181F">Dipakai Ulang</text>
+            <text x="547" y="69" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#334155">Siram Kloset &amp; Taman</text>
+
+            <rect x="680" y="24" width="140" height="62" rx="12" fill="#E0F5FD" stroke="#14181F" stroke-width="2.5"/>
+            <text x="750" y="50" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" fill="#14181F">Sumur Resapan</text>
+            <text x="750" y="69" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#334155">Air Luberan Toren</text>
+
+            <rect x="20" y="144" width="165" height="66" rx="12" fill="#F1F5F9" stroke="#14181F" stroke-width="2.5"/>
+            <text x="102" y="170" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="800" fill="#14181F">Air Mandi &amp; Cucian</text>
+            <text x="102" y="189" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#334155">Terpisah dari Dapur/WC</text>
+
+            <rect x="235" y="144" width="175" height="66" rx="12" fill="#DCFCE7" stroke="#14181F" stroke-width="2.5"/>
+            <text x="322" y="170" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="800" fill="#14181F">Saringan Pasir/Karbon</text>
+            <text x="322" y="189" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#334155">Jernih &amp; Kurangi Bau</text>
+
+            <rect x="460" y="144" width="175" height="66" rx="12" fill="#FDECE0" stroke="#14181F" stroke-width="2.5"/>
+            <text x="547" y="170" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="800" fill="#14181F">Dapur &amp; WC</text>
+            <text x="547" y="189" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#334155">Bak Lemak + Septik SNI</text>
+
+            <rect x="680" y="144" width="140" height="66" rx="12" fill="#1E293B" stroke="#14181F" stroke-width="2.5"/>
+            <text x="750" y="170" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="800" fill="#FFFFFF">Saluran Aman</text>
+            <text x="750" y="189" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#4ADE80">Sudah Terolah</text>
+
+            <g stroke="#14181F" stroke-width="2.5" fill="none" stroke-linecap="round">
+              <line x1="185" y1="55" x2="230" y2="55"/>
+              <polygon points="233,55 225,50 225,60" fill="#14181F"/>
+              <line x1="410" y1="55" x2="455" y2="55"/>
+              <polygon points="458,55 450,50 450,60" fill="#14181F"/>
+              <path d="M322 24 L322 10 L750 10 L750 20"/>
+              <polygon points="750,23 745,15 755,15" fill="#14181F"/>
+              <line x1="185" y1="177" x2="230" y2="177"/>
+              <polygon points="233,177 225,172 225,182" fill="#14181F"/>
+              <path d="M322 144 L322 116 L547 116 L547 90"/>
+              <polygon points="547,87 542,95 552,95" fill="#14181F"/>
+              <path d="M547 86 L547 139" stroke-dasharray="5,4"/>
+              <polygon points="547,142 542,134 552,134" fill="#14181F"/>
+              <line x1="635" y1="177" x2="675" y2="177"/>
+              <polygon points="678,177 670,172 670,182" fill="#14181F"/>
+            </g>
+
+            <text x="20" y="234" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="#4E5968">
+              Prinsip utama: gunakan pipa pemisah air bersih &amp; limbah sejak dari dalam rumah.
+            </text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SECTION 04 • SIMULASI BIAYA & BALIK MODAL -->
+    <section id="kalkulator">
+      <div class="container">
+        <div class="section-label">04 &bull; Simulasi Biaya &amp; Balik Modal</div>
+        <h2>Modal Awal vs. Kapan Balik Modal</h2>
+        <p class="section-lead">
+          Geser jumlah penghuni dan tarif PDAM per m&sup3; di bawah ini untuk melihat modal awal, penghematan, estimasi balik modal, serta uang yang kebuang kalau nggak diubah.
+        </p>
+
+        <div class="calc-card">
+          <div class="grid-2">
+            <div>
+              <div class="slider-header">
+                <label for="peopleRange">Jumlah penghuni rumah:</label>
+                <span class="badge" id="peopleLabel">4 orang</span>
+              </div>
+              <input type="range" id="peopleRange" min="1" max="15" value="4" />
+            </div>
+            <div>
+              <div class="slider-header">
+                <label for="tariffRange">Tarif Air PDAM per m&sup3;:</label>
+                <span class="badge cream" id="tariffLabel">Rp 6.000 / m&sup3;</span>
+              </div>
+              <input type="range" id="tariffRange" min="2500" max="12000" step="500" value="6000" />
+            </div>
+          </div>
+
+          <div class="toggles">
+            <label class="toggle-item">
+              <input type="checkbox" id="optFixture" checked />
+              Perlengkapan Hemat Air
+            </label>
+            <label class="toggle-item">
+              <input type="checkbox" id="optGreywater" checked />
+              Daur Ulang Air Mandi/Cuci
+            </label>
+            <label class="toggle-item">
+              <input type="checkbox" id="optRWH" checked />
+              Tampung Air Hujan
+            </label>
+          </div>
+
+          <div class="results-grid">
+            <div class="res-box ochre">
+              <div class="res-label">Modal Awal</div>
+              <div class="res-value" id="resModal">Rp 7.200.000</div>
+              <div class="res-sub" id="resSizing">Toren 1.000 L &bull; Septik &ge; 1.800 L</div>
+            </div>
+            <div class="res-box teal">
+              <div class="res-label">Penghematan / Bulan</div>
+              <div class="res-value" id="resSaveMonth">Rp 64.800</div>
+              <div class="res-sub" id="resSavedM3">10,8 m&sup3; / bulan (60%)</div>
+            </div>
+            <div class="res-box">
+              <div class="res-label">Penghematan / Tahun</div>
+              <div class="res-value" id="resSaveYear">Rp 777.600</div>
+              <div class="res-sub" id="resBaseMonth">Dari 18,0 m&sup3; kebutuhan/bln</div>
+            </div>
+            <div class="res-box cyan">
+              <div class="res-label">Estimasi Balik Modal</div>
+              <div class="res-value" id="resPayback">111,1 bln</div>
+              <div class="res-sub" id="resPaybackYr">&plusmn; 9,3 tahun</div>
+            </div>
+          </div>
+
+          <div class="warning-card">
+            <h3>Kalau Nggak Diubah? Ini Uang yang Kebuang Sia-Sia</h3>
+            <div class="warning-grid">
+              <div class="w-item">
+                <div class="w-label">Boros per Bulan</div>
+                <div class="w-val" id="wMonth">Rp 64.800</div>
+                <div class="w-sub" id="wMonthM3">10,8 m&sup3; air bersih kebuang</div>
+              </div>
+              <div class="w-item">
+                <div class="w-label">Boros per Tahun</div>
+                <div class="w-val" id="wYear">Rp 777.600</div>
+                <div class="w-sub">Hilang percuma ke got</div>
+              </div>
+              <div class="w-item big">
+                <div class="w-label">Total Boros 5 Tahun</div>
+                <div class="w-val" id="w5Year">Rp 3.888.000</div>
+                <div class="w-sub">Tanpa hasil apa-apa</div>
+              </div>
+            </div>
+            <p class="warning-note" id="wNote"></p>
+          </div>
+
+          <p class="disclaimer">
+            *Angka di atas adalah estimasi edukatif awal (asumsi 150 liter/orang/hari) untuk ilustrasi kampanye, bukan pengganti perhitungan gambar kerja detail.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. HIGHLIGHT TRANSITION CARD -->
+    <section>
+      <div class="container">
+        <div class="quote-card">
+          <p class="lead">
+            &ldquo;Keran tetap jalan, tagihan tetap aman, <span>jalanan depan rumah nggak ikut terendam.</span>&rdquo;
+          </p>
+          <p>
+            Langkah kecil di dalam satu persil mungkin nggak langsung mengubah seluruh kota dalam semalam. Tapi setidaknya, rumahmu berhenti jadi bagian dari masalah&mdash;dan diam-diam sudah selangkah di depan.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. SECTION 05 • AMBIL PERANMU -->
+    <section id="aksi">
+      <div class="container">
+        <div class="section-label teal">05 &bull; Ambil Peranmu</div>
+        <h2>Sudah Paham Masalahnya? Sekarang Pilih Peranmu</h2>
+        <p class="section-lead">
+          Pilih peranmu di bawah dan bawa pulang ringkasan praktisnya dalam bentuk teks salinan atau file PDF 1 halaman A4.
+        </p>
+
+        <div class="role-tabs" role="tablist" aria-label="Pilih peran">
+          <button type="button" class="role-tab active" data-role="homeowner" role="tab" aria-selected="true">
+            <span style="font-size: 1.35rem;">🏠</span>
+            <span>
+              <span class="r-title">Pemilik Rumah</span>
+              <span class="r-sub">Checklist kesiapan &amp; PDF</span>
+            </span>
+          </button>
+          <button type="button" class="role-tab" data-role="contractor" role="tab" aria-selected="false">
+            <span style="font-size: 1.35rem;">📐</span>
+            <span>
+              <span class="r-title">Perencana &amp; Kontraktor</span>
+              <span class="r-sub">Klausul RKS &amp; PDF</span>
+            </span>
+          </button>
+          <button type="button" class="role-tab" data-role="government" role="tab" aria-selected="false">
+            <span style="font-size: 1.35rem;">🏛️</span>
+            <span>
+              <span class="r-title">Pemerintah / Dinas</span>
+              <span class="r-sub">Ringkasan kebijakan &amp; PDF</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- Tab 1: Pemilik Rumah -->
+        <div class="role-panel" id="panel-homeowner" role="tabpanel">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <h3>Checklist Kesiapan Rumah</h3>
+            <span class="badge cream" id="checkScore">0 / 5</span>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-bar" id="checkBar"></div>
+          </div>
+          <p id="checkMsg" style="font-size:0.88rem; color:var(--muted);">Mulai dari yang paling mudah: pasang kloset dua tombol dan saringan ujung keran hemat air.</p>
+
+          <div class="checklist" id="homeChecklist">
+            <label class="check-item">
+              <input type="checkbox" value="Kloset dua tombol & saringan ujung keran hemat air" />
+              <span>Kloset dua tombol &amp; saringan ujung keran hemat air</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" value="Pipa mandi/cuci terpisah dari dapur & WC" />
+              <span>Pipa mandi/cuci terpisah dari dapur &amp; WC</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" value="Bak penangkap lemak dapur" />
+              <span>Bak penangkap lemak dapur</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" value="Tangki septik kedap air standar SNI" />
+              <span>Tangki septik kedap air standar SNI</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" value="Penampung air hujan / sumur resapan" />
+              <span>Penampung air hujan / sumur resapan</span>
+            </label>
+          </div>
+
+          <div class="btn-row" style="margin-bottom:0;">
+            <button type="button" class="btn btn-pdf" id="btnPrintChecklist">Cetak / Simpan PDF Checklist</button>
+          </div>
+        </div>
+
+        <!-- Tab 2: Perencana & Kontraktor -->
+        <div class="role-panel hidden" id="panel-contractor" role="tabpanel">
+          <h3>Klausul Teknis Siap Salin (RAB / RKS)</h3>
+          <ul class="role-list">
+            <li><strong>Pipa Pemisah Air Bersih &amp; Limbah (SNI 8153:2015):</strong> Terapkan <em>dual-piping</em> yang memisahkan jaringan air bekas mandi/cuci dari saluran dapur dan air kotoran WC.</li>
+            <li><strong>Tangki Septik Kedap Air (SNI 2398:2017):</strong> Wajib konstruksi kedap air dengan waktu tinggal minimal 3 hari dan akses penyedotan lumpur rutin.</li>
+            <li><strong>Bak Penangkap Lemak Dapur &amp; Penampung Air Hujan:</strong> Pasang bak penangkap lemak pada saluran wastafel dapur, serta sistem penampung air hujan lengkap dengan sumur resapan untuk air luberan.</li>
+          </ul>
+          <div class="btn-row" style="margin-bottom:0;">
+            <button type="button" class="btn btn-primary" id="btnCopyRks">Salin Klausul Teknis</button>
+            <button type="button" class="btn btn-pdf" id="btnPrintRks">Cetak / Simpan PDF Klausul</button>
+          </div>
+        </div>
+
+        <!-- Tab 3: Pemerintah / Dinas -->
+        <div class="role-panel hidden" id="panel-government" role="tabpanel">
+          <h3>3 Poin Rekomendasi Kebijakan</h3>
+          <ul class="role-list">
+            <li><strong>Integrasi Syarat PBG:</strong> Wajibkan dokumen gambar pemisahan jaringan pipa, bak penangkap lemak dapur, tangki septik kedap air, dan penampung air hujan/sumur resapan pada bangunan baru.</li>
+            <li><strong>Pengawasan Permen LH/BPLH No. 11/2025:</strong> Kawal kesiapan warga dan pengembang sebelum batas masa penyesuaian 9 September 2027.</li>
+            <li><strong>Skema Insentif Tarif / Retribusi:</strong> Beri keringanan tarif air atau retribusi bagi rumah dan kawasan perumahan yang menerapkan daur ulang air bekas mandi/cuci.</li>
+          </ul>
+          <div class="btn-row" style="margin-bottom:0;">
+            <button type="button" class="btn btn-primary" id="btnCopyPolicy">Salin Ringkasan</button>
+            <button type="button" class="btn btn-outline" id="btnShareLink">Bagikan Tautan</button>
+            <button type="button" class="btn btn-pdf" id="btnPrintPolicy">Cetak / Simpan PDF Ringkasan</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Hidden 1-Page A4 Print Sheet -->
+  <div id="printSheet" aria-hidden="true"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- 9. FOOTER -->
+  <footer>
+    <div class="container">
+      <p class="footer-quote">
+        &ldquo;Rumah estetik itu bonus. Rumah yang nggak buang air bersih sia-sia dan nggak nyemarin got tetangga&mdash;itu baru <span class="hl-green">green flag!</span>&rdquo;
+      </p>
+
+      <div class="attr-grid">
+        <div>
+          <div class="attr-title">Disusun Oleh</div>
+          <div class="attr-name">Mochamad Golib Hizballoh</div>
+          <div class="attr-meta">Program Studi Teknik Sipil &bull; Fakultas Teknik</div>
+          <div class="usb-row">
+            <a href="https://usbypkp.ac.id/" target="_blank" rel="noopener noreferrer" class="usb-link">
+              <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/USB_YPKP_Logo.png"
+                alt="Logo Universitas Sangga Buana"
+                width="44"
+                height="44"
+                referrerpolicy="no-referrer"
+                class="usb-logo-img"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+              />
+              <span class="usb-emblem" style="display:none;" aria-hidden="true">
+                <svg viewBox="0 0 44 44" width="44" height="44" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="22" cy="22" r="21" fill="#0F2B5B" stroke="#F5B700" stroke-width="2"/>
+                  <circle cx="22" cy="22" r="17" fill="none" stroke="#F5B700" stroke-width="1.2" opacity="0.9"/>
+                  <text x="22" y="19" text-anchor="middle" fill="#F5B700" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="800">USB</text>
+                  <text x="22" y="29" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="7.5" font-weight="700">YPKP</text>
+                </svg>
+              </span>
+              <span>Universitas Sangga Buana</span>
+            </a>
+            <span class="usb-year">&bull; 2026</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="attr-title">Dosen Pengampu / Pembimbing</div>
+          <div class="attr-name">Ibu Hanny Rahayu, S.Pd., M.Pd</div>
+          <div class="attr-meta">Gelar Karya Akhir Semester 2026</div>
+          <div class="attr-meta" style="margin-top:8px;">
+            Acuan:
+            <a href="https://peraturan.bpk.go.id/Search?keywords=Peraturan+Menteri+Lingkungan+Hidup+Nomor+11+Tahun+2025" target="_blank" rel="noopener" class="footer-ref-link">Permen LH/BPLH No. 11/2025</a>,
+            <a href="https://akses-sni.bsn.go.id/" target="_blank" rel="noopener" class="footer-ref-link">SNI 2398:2017</a> &amp;
+            <a href="https://akses-sni.bsn.go.id/" target="_blank" rel="noopener" class="footer-ref-link">SNI 8153:2015</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 1. Interactive 4-Tab Flow
+    const steps = [
+      {
+        title: "Tahap 1 — Rem Pemakaian di Awal",
+        desc: "Langkah paling mudah dan langsung terasa di tagihan: kurangi air yang keluar sejak dari keran.",
+        points: [
+          "Gunakan kloset dua tombol sesuai kebutuhan (siram kecil atau penuh).",
+          "Pasang saringan ujung keran hemat air biar semburan tetap kencang tapi debit irit.",
+          "Pakai kepala shower hemat air agar pemakaian harian tetap nyaman tanpa boros."
+        ]
+      },
+      {
+        title: "Tahap 2 — Tampung Air Hujan",
+        desc: "Daripada langsung turun ke jalanan dan bikin banjir, tangkap air hujan gratis buat kebutuhan non-minum.",
+        points: [
+          "Pasang talang, saringan daun, dan pipa pembuang air hujan pertama agar debu atap nggak masuk toren.",
+          "Simpan di toren untuk siram kloset, menyiram taman, atau cuci kendaraan.",
+          "Arahkan air luberan toren ke sumur resapan agar cadangan air tanah ikut terisi."
+        ]
+      },
+      {
+        title: "Tahap 3 — Putar Ulang Air Bekas Mandi/Cuci",
+        desc: "Gunakan pipa pemisah air bersih & limbah supaya air yang masih relatif bersih gampang disaring ulang.",
+        points: [
+          "Pisahkan air bekas mandi & cucian dari pipa dapur dan WC.",
+          "Lewatkan ke saringan pasir dan karbon sederhana biar bau dan busa berkurang.",
+          "Gunakan kembali untuk siram kloset dan tanaman."
+        ]
+      },
+      {
+        title: "Tahap 4 — Olah Sisa Dapur & WC Sebelum Dibuang",
+        desc: "Pastikan air yang keluar dari rumah sudah terolah agar got nggak mampet dan air tanah tetap aman.",
+        points: [
+          "Air dapur wajib melewati bak penangkap lemak dapur terlebih dahulu.",
+          "Air WC masuk ke tangki septik kedap air standar SNI 2398:2017 (minimal diam 3 hari).",
+          "Sedot lumpur tinja secara berkala lewat jasa resmi."
+        ]
+      }
+    ];
+
+    const flowPanel = document.getElementById("flowPanel");
+    const flowTabs = document.querySelectorAll(".flow-tab");
+
+    function renderStep(idx) {
+      const s = steps[idx];
+      flowPanel.innerHTML = `
+        <h3>${s.title}</h3>
+        <p style="color:var(--muted); font-size:0.95rem;">${s.desc}</p>
+        <ul>${s.points.map(p => `<li>${p}</li>`).join("")}</ul>
+      `;
+    }
+
+    flowTabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        flowTabs.forEach(t => {
+          t.classList.remove("active");
+          t.setAttribute("aria-selected", "false");
+        });
+        tab.classList.add("active");
+        tab.setAttribute("aria-selected", "true");
+        renderStep(Number(tab.dataset.step));
+      });
+    });
+    renderStep(0);
+
+    // 2. Cost & Loss Aversion Calculator
+    const peopleRange = document.getElementById("peopleRange");
+    const peopleLabel = document.getElementById("peopleLabel");
+    const tariffRange = document.getElementById("tariffRange");
+    const tariffLabel = document.getElementById("tariffLabel");
+    const optFixture = document.getElementById("optFixture");
+    const optGreywater = document.getElementById("optGreywater");
+    const optRWH = document.getElementById("optRWH");
+
+    const fmtNum = (n, d = 1) => n.toLocaleString("id-ID", { maximumFractionDigits: d });
+    const fmtRp = (n) => "Rp " + Math.round(n).toLocaleString("id-ID");
+
+    function updateCalc() {
+      const n = Number(peopleRange.value);
+      const tariff = Number(tariffRange.value);
+      peopleLabel.textContent = `${n} orang`;
+      tariffLabel.textContent = `${fmtRp(tariff)} / m³`;
+
+      const baseDay = n * 150;
+      const baseMonth = (baseDay * 30) / 1000;
+
+      let saveRatio = 0;
+      let modalAwal = 0;
+      if (optFixture.checked) { saveRatio += 0.20; modalAwal += 1200000; }
+      if (optGreywater.checked) { saveRatio += 0.25; modalAwal += 3500000; }
+      if (optRWH.checked) { saveRatio += 0.15; modalAwal += 2500000; }
+
+      const savedDay = Math.round(baseDay * saveRatio);
+      const savedMonth = (savedDay * 30) / 1000;
+      const moneyMonth = savedMonth * tariff;
+      const moneyYear = moneyMonth * 12;
+      const money5Year = moneyYear * 5;
+
+      const rwhRec = Math.max(500, Math.ceil((n * 250) / 500) * 500);
+      const netFlow = baseDay * (optFixture.checked ? 0.8 : 1.0);
+      const septicRec = Math.max(1000, Math.ceil((netFlow * 3 * 0.8) / 200) * 200);
+
+      document.getElementById("resModal").textContent = fmtRp(modalAwal);
+      document.getElementById("resSizing").textContent = `Toren ${fmtNum(rwhRec, 0)} L • Septik ≥ ${fmtNum(septicRec, 0)} L`;
+      document.getElementById("resSaveMonth").textContent = fmtRp(moneyMonth);
+      document.getElementById("resSavedM3").textContent = `${fmtNum(savedMonth, 1)} m³ / bulan (${Math.round(saveRatio * 100)}%)`;
+      document.getElementById("resSaveYear").textContent = fmtRp(moneyYear);
+      document.getElementById("resBaseMonth").textContent = `Dari ${fmtNum(baseMonth, 1)} m³ kebutuhan/bln`;
+
+      if (modalAwal === 0 || moneyMonth <= 0) {
+        document.getElementById("resPayback").textContent = "—";
+        document.getElementById("resPaybackYr").textContent = "Pilih min. 1 opsi";
+      } else {
+        const months = modalAwal / moneyMonth;
+        document.getElementById("resPayback").textContent = `${fmtNum(months, 1)} bln`;
+        document.getElementById("resPaybackYr").textContent = `± ${fmtNum(months / 12, 1)} tahun`;
+      }
+
+      document.getElementById("wMonth").textContent = fmtRp(moneyMonth);
+      document.getElementById("wMonthM3").textContent = `${fmtNum(savedMonth, 1)} m³ air bersih kebuang`;
+      document.getElementById("wYear").textContent = fmtRp(moneyYear);
+      document.getElementById("w5Year").textContent = fmtRp(money5Year);
+
+      const wifiMonths = Math.round(money5Year / 350000);
+      document.getElementById("wNote").textContent = money5Year > 0
+        ? `Setara ± ${wifiMonths} bulan bayar Wi-Fi rumah yang hilang cuma buat nyiram kloset!`
+        : "Centang minimal 1 pilihan di atas buat lihat potensi uang yang terbuang.";
+    }
+
+    [peopleRange, tariffRange, optFixture, optGreywater, optRWH].forEach(el => {
+      el.addEventListener("input", updateCalc);
+      el.addEventListener("change", updateCalc);
+    });
+    updateCalc();
+
+    // 3. Toast & Clipboard (no alert())
+    const toastEl = document.getElementById("toast");
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+    }
+
+    function copyText(text, msg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(msg);
+      } catch (e) {
+        showToast("Gagal menyalin otomatis. Silakan salin manual.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    // 4. Role Tabs
+    const roleTabs = document.querySelectorAll(".role-tab");
+    const rolePanels = document.querySelectorAll(".role-panel");
+
+    roleTabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        const target = tab.dataset.role;
+        roleTabs.forEach(t => {
+          t.classList.remove("active");
+          t.setAttribute("aria-selected", "false");
+        });
+        tab.classList.add("active");
+        tab.setAttribute("aria-selected", "true");
+        rolePanels.forEach(p => p.classList.add("hidden"));
+        document.getElementById(`panel-${target}`).classList.remove("hidden");
+      });
+    });
+
+    // 5. Homeowner Checklist
+    const checkInputs = document.querySelectorAll("#homeChecklist input[type='checkbox']");
+    const checkScore = document.getElementById("checkScore");
+    const checkBar = document.getElementById("checkBar");
+    const checkMsg = document.getElementById("checkMsg");
+
+    function updateChecklist() {
+      const done = Array.from(checkInputs).filter(cb => cb.checked).length;
+      const total = checkInputs.length;
+      checkScore.textContent = `${done} / ${total}`;
+      checkBar.style.width = `${(done / total) * 100}%`;
+
+      if (done === 0) {
+        checkBar.style.background = "#94A3B8";
+        checkMsg.textContent = "Mulai dari yang paling mudah: pasang kloset dua tombol dan saringan ujung keran hemat air.";
+      } else if (done <= 2) {
+        checkBar.style.background = "#E07A2B";
+        checkMsg.textContent = `Baru ${done}/${total}. Prioritaskan bak penangkap lemak dapur atau tangki septik kedap air dulu.`;
+      } else if (done <= 4) {
+        checkBar.style.background = "#00A8E8";
+        checkMsg.textContent = `Keren, ${done}/${total}! Selangkah lagi menuju rumah hemat air & anti-nyemarin.`;
+      } else {
+        checkBar.style.background = "#16A34A";
+        checkMsg.textContent = "Mantap 5/5! Rumahmu sudah resmi green flag!";
+      }
+    }
+    checkInputs.forEach(cb => cb.addEventListener("change", updateChecklist));
+
+    // 6. Copy & Share Actions
+    document.getElementById("btnCopyRks").addEventListener("click", () => {
+      copyText([
+        "KLAUSUL TEKNIS AIR RUMAH TANGGA (RAB / RKS):",
+        "1. Pipa Pemisah Air Bersih & Limbah (SNI 8153:2015): Dual-piping memisahkan air bekas mandi/cuci dari dapur dan WC.",
+        "2. Tangki Septik Kedap Air (SNI 2398:2017): Konstruksi kedap air, waktu tinggal minimal 3 hari, sedot rutin.",
+        "3. Bak Penangkap Lemak Dapur & Penampung Air Hujan: Pasang bak penangkap lemak pada saluran wastafel dapur serta penampung air hujan + sumur resapan."
+      ].join("\n"), "Klausul teknis berhasil disalin!");
+    });
+
+    document.getElementById("btnCopyPolicy").addEventListener("click", () => {
+      copyText([
+        "RINGKASAN KEBIJAKAN AIR RUMAH TANGGA:",
+        "1. Integrasi Syarat PBG: Wajibkan pemisahan jaringan pipa, bak penangkap lemak dapur, tangki septik kedap air, dan penampung air hujan/sumur resapan.",
+        "2. Pengawasan Permen LH/BPLH No. 11/2025: Kawal kesiapan sebelum batas transisi 9 September 2027.",
+        "3. Insentif Tarif/Retribusi: Keringanan bagi rumah & perumahan yang menerapkan daur ulang air bekas mandi/cuci."
+      ].join("\n"), "Ringkasan kebijakan berhasil disalin!");
+    });
+
+    document.getElementById("btnShareLink").addEventListener("click", () => {
+      copyText(window.location.href, "Tautan web berhasil disalin!");
+    });
+
+    // 7. Dedicated 1-Page A4 Print-to-PDF Engine
+    const printSheet = document.getElementById("printSheet");
+
+    function buildPrintFooter() {
+      return `
+        <div class="ps-refs">
+          <strong>Acuan Regulasi &amp; Standar:</strong>
+          Permen LH/BPLH No. 11/2025 (berlaku 9 Sept 2025, transisi s.d. 9 Sept 2027) &bull;
+          SNI 2398:2017 (Tangki Septik Kedap Air) &bull;
+          SNI 8153:2015 (Sistem Plambing Bangunan Gedung)
+        </div>
+        <div class="ps-footer">
+          <div>
+            <strong>Mochamad Golib Hizballoh</strong><br />
+            Prodi Teknik Sipil &bull; Fakultas Teknik &bull; Universitas Sangga Buana (usbypkp.ac.id) &bull; 2026
+          </div>
+          <div style="text-align:right;">
+            <strong>Dosen Pengampu / Pembimbing</strong><br />
+            Ibu Hanny Rahayu, S.Pd., M.Pd &bull; Gelar Karya 2026
+          </div>
+        </div>
+      `;
+    }
+
+    function openRolePrint(roleLabel, title, bodyHtml) {
+      const today = new Date().toLocaleDateString("id-ID", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+
+      printSheet.innerHTML = `
+        <div class="ps-header">
+          <div>
+            <span class="ps-badge">${roleLabel}</span>
+            <div class="ps-title">${title}</div>
+            <div class="ps-sub">Kampanye: Hujan Dikit Banjir, Panas Dikit Kering. Make it make sense.</div>
+          </div>
+          <div class="ps-date">
+            Dicetak: ${today}<br />
+            Format: 1 Halaman A4
+          </div>
+        </div>
+        ${bodyHtml}
+        ${buildPrintFooter()}
+      `;
+
+      document.body.classList.add("printing-role-sheet");
+      window.print();
+    }
+
+    window.addEventListener("afterprint", () => {
+      document.body.classList.remove("printing-role-sheet");
+    });
+
+    document.getElementById("btnPrintChecklist").addEventListener("click", () => {
+      const items = Array.from(checkInputs);
+      const done = items.filter(cb => cb.checked).length;
+      const listHtml = items.map(cb => `
+        <div class="ps-item">
+          <span class="ps-check ${cb.checked ? "done" : ""}">${cb.checked ? "✓" : ""}</span>
+          <div>${cb.value}</div>
+        </div>
+      `).join("");
+
+      openRolePrint(
+        "Panduan Pemilik Rumah",
+        "Checklist Kesiapan Sistem Air Rumah Tangga",
+        `
+          <div class="ps-score-box">
+            Skor Kesiapan Saat Ini: ${done} / ${items.length} &mdash; ${checkMsg.textContent}
+          </div>
+          ${listHtml}
+        `
+      );
+    });
+
+    document.getElementById("btnPrintRks").addEventListener("click", () => {
+      const clauses = [
+        "<strong>1. Pipa Pemisah Air Bersih &amp; Limbah (SNI 8153:2015):</strong> Terapkan sistem <em>dual-piping</em> yang memisahkan jaringan air bekas mandi/cuci dari saluran dapur dan air kotoran WC sejak dari dalam bangunan.",
+        "<strong>2. Tangki Septik Kedap Air (SNI 2398:2017):</strong> Wajib menggunakan konstruksi kedap air dengan waktu tinggal minimal 3 hari serta akses penyedotan lumpur tinja secara berkala.",
+        "<strong>3. Bak Penangkap Lemak Dapur &amp; Penampung Air Hujan:</strong> Sediakan bak penangkap lemak pada saluran wastafel dapur, serta talang atap menuju penampung air hujan lengkap dengan sumur resapan untuk air luberan."
+      ];
+      const listHtml = clauses.map(c => `<div class="ps-item"><div>${c}</div></div>`).join("");
+
+      openRolePrint(
+        "Panduan Perencana & Kontraktor",
+        "Klausul Teknis / RKS Sistem Air Rumah Tangga",
+        listHtml
+      );
+    });
+
+    document.getElementById("btnPrintPolicy").addEventListener("click", () => {
+      const points = [
+        "<strong>1. Integrasi Syarat PBG:</strong> Mewajibkan gambar pemisahan jaringan pipa, bak penangkap lemak dapur, tangki septik kedap air, dan penampung air hujan/sumur resapan pada setiap izin bangunan baru.",
+        "<strong>2. Pengawasan Permen LH/BPLH No. 11/2025:</strong> Mengawal kesiapan teknis warga dan pengembang sebelum berakhirnya batas masa penyesuaian pada 9 September 2027.",
+        "<strong>3. Skema Insentif Tarif / Retribusi:</strong> Memberikan keringanan tarif air bersih atau retribusi bagi rumah tangga dan pengembang perumahan yang menerapkan daur ulang air bekas mandi/cuci."
+      ];
+      const listHtml = points.map(p => `<div class="ps-item"><div>${p}</div></div>`).join("");
+
+      openRolePrint(
+        "Panduan Pemerintah / Dinas",
+        "Ringkasan Rekomendasi Kebijakan Air Rumah Tangga",
+        listHtml
+      );
+    });
+  </script>
+</body>
+</html>
